@@ -71,7 +71,6 @@ class ChequeIntegrationTest {
     void happyPath() {
         Account drawer = accRepo.findAll().get(0);
 
-        // Issue
         ChequeRequest req = new ChequeRequest(drawer.getId(), "YT-2025-1", BigDecimal.valueOf(100_000));
         ResponseEntity<String> resp = rest.exchange(
                 url, HttpMethod.POST, new HttpEntity<>(req, headers()), String.class);
@@ -79,7 +78,6 @@ class ChequeIntegrationTest {
 
         Long id = chqRepo.findAll().get(0).getId();
 
-        // Present
         ResponseEntity<String> pay = rest.exchange(
                 url + "/" + id + "/present",
                 HttpMethod.POST,
@@ -94,7 +92,6 @@ class ChequeIntegrationTest {
     void threeBounces_blocksAccount() {
         Account drawer = accRepo.findAll().get(0);
 
-        // Issue 3 cheques
         for (int i = 1; i <= 3; i++) {
             ChequeRequest req = new ChequeRequest(
                     drawer.getId(), "YT-2025-" + i, BigDecimal.valueOf(50_000));
@@ -104,11 +101,9 @@ class ChequeIntegrationTest {
             assertThat(issueResp.getStatusCode()).isEqualTo(HttpStatus.CREATED);
         }
 
-        // Zero out balance so they all bounce
         drawer.setBalance(BigDecimal.ZERO);
         accRepo.save(drawer);
 
-        // Present all 3 → all bounce
         for (int i = 0; i < 3; i++) {
             Long chequeId = chqRepo.findAll().get(i).getId();
             ResponseEntity<String> bounceResp = rest.exchange(
@@ -119,7 +114,6 @@ class ChequeIntegrationTest {
             assertThat(bounceResp.getStatusCode()).isEqualTo(HttpStatus.CONFLICT);
         }
 
-        // Now the account must be BLOCKED
         Account updated = accRepo.findById(drawer.getId()).orElseThrow();
         assertThat(updated.getStatus()).isEqualTo(AccountStatus.BLOCKED);
     }

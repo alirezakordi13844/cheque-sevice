@@ -1,4 +1,3 @@
-// src/main/java/com/example/cheque_processing_service/dto/PresentResponse.java
 package com.example.cheque_processing_service.dto;
 
 public class PresentResponse {

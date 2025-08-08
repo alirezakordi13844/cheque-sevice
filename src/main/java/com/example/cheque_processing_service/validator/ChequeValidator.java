@@ -11,18 +11,14 @@ import org.springframework.stereotype.Component;
 @Component
 public class ChequeValidator {
 
-    /**
-     * Throws IllegalArgumentException if balance < amount
-     */
+
     public void validateSufficientFunds(Account account, BigDecimal amount) {
         if (account.getBalance().compareTo(amount) < 0) {
             throw new IllegalArgumentException("Insufficient funds");
         }
     }
 
-    /**
-     * Throws IllegalArgumentException if cheque is older than 6 months.
-     */
+
     public void validatePresentationWindow(Cheque cheque) {
         LocalDate expiry = cheque.getIssueDate().plusMonths(6);
         if (LocalDate.now().isAfter(expiry)) {

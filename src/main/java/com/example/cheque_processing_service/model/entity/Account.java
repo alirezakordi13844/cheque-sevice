@@ -48,7 +48,6 @@ public class Account {
         this.status = status;
     }
 
-    // Builder for tests and convenience
     public static Builder builder() {
         return new Builder();
     }

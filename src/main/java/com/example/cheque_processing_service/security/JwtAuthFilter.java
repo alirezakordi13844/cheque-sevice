@@ -35,7 +35,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             String token = authHeader.substring(7);
             try {
                 String username = jwtUtil.extractUsername(token);
-                String role = jwtUtil.extractRole(token); // Should be like "ROLE_TELLER"
+                String role = jwtUtil.extractRole(token);
 
                 if (jwtUtil.isTokenValid(token, username)) {
                     UsernamePasswordAuthenticationToken authToken =
@@ -48,7 +48,6 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                     SecurityContextHolder.getContext().setAuthentication(authToken);
                 }
             } catch (Exception e) {
-                // Optional: log error or ignore silently
                 SecurityContextHolder.clearContext();
             }
         }

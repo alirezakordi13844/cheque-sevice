@@ -1,4 +1,3 @@
-// src/main/java/com/example/cheque_processing_service/service/ChequeService.java
 package com.example.cheque_processing_service.service;
 
 import com.example.cheque_processing_service.client.SayadClient;

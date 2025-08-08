@@ -1,4 +1,3 @@
-// src/main/java/com/example/cheque_processing_service/client/SayadClient.java
 package com.example.cheque_processing_service.client;
 
 import org.springframework.http.HttpEntity;

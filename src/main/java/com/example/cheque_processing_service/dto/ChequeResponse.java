@@ -1,4 +1,3 @@
-// src/main/java/com/example/cheque_processing_service/dto/ChequeResponse.java
 package com.example.cheque_processing_service.dto;
 
 import java.math.BigDecimal;

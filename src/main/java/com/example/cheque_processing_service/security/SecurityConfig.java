@@ -1,4 +1,3 @@
-// src/main/java/com/example/cheque_processing_service/security/SecurityConfig.java
 package com.example.cheque_processing_service.security;
 
 import jakarta.servlet.http.HttpServletResponse;
@@ -20,7 +19,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
-@EnableWebSecurity               //  ← NEW
+@EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
 

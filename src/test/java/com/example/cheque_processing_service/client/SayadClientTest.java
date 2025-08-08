@@ -8,7 +8,6 @@ import org.mockito.MockitoAnnotations;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
-import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestTemplate;
 
@@ -42,7 +41,6 @@ class SayadClientTest {
                 eq(Void.class)))
                 .thenReturn(new ResponseEntity<>(HttpStatus.OK));
 
-        // ✔ نسخهٔ جدیدِ متد با amount
         assertDoesNotThrow(() ->
                 sayadClient.registerCheque("YT-2025-0001", new BigDecimal("1000000"))
         );
