@@ -1,52 +1,46 @@
+// src/main/java/com/example/cheque_processing_service/client/SayadClient.java
 package com.example.cheque_processing_service.client;
 
-import org.springframework.boot.web.client.RestTemplateBuilder;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
 import java.math.BigDecimal;
-import java.util.HashMap;
 import java.util.Map;
 
 @Component
 public class SayadClient {
-    private final RestTemplate restTemplate;
-    private final SayadProperties properties;
 
-    public SayadClient(RestTemplateBuilder restTemplateBuilder,
-                       SayadProperties properties) {
-        this.restTemplate = restTemplateBuilder.build();
-        this.properties = properties;
+    private static final String DEFAULT_REGISTER_URL = "http://localhost:8081/sayad/register";
+    private static final String DEFAULT_PRESENT_URL  = "http://localhost:8081/sayad/present";
+
+    private final RestTemplate restTemplate;
+
+    public SayadClient(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
     }
 
-    /**
-     * Registers a new cheque in the SAYAD system.
-     */
     public void registerCheque(String number, BigDecimal amount) {
-        // Prepare payload
-        Map<String, Object> payload = new HashMap<>();
-        payload.put("number", number);
-        payload.put("amount", amount);
-
-        // POST to SAYAD register endpoint
-        restTemplate.postForEntity(
-                properties.getRegisterUrl(),
-                payload,
-                Map.class
+        Map<String, Object> body = Map.of(
+                "number", number,
+                "amount", amount
+        );
+        restTemplate.exchange(
+                DEFAULT_REGISTER_URL,
+                HttpMethod.POST,
+                new HttpEntity<>(body),
+                Void.class
         );
     }
 
-    /**
-     * Presents an existing cheque for payment in the SAYAD system.
-     */
-    public void presentCheque(Long chequeId) {
-        Map<String, Object> payload = new HashMap<>();
-        payload.put("chequeId", chequeId);
-
-        restTemplate.postForEntity(
-                properties.getPresentUrl(),
-                payload,
-                Map.class
+    public void presentCheque(long id) {
+        Map<String, Object> body = Map.of("id", id);
+        restTemplate.exchange(
+                DEFAULT_PRESENT_URL,
+                HttpMethod.POST,
+                new HttpEntity<>(body),
+                Void.class
         );
     }
 }

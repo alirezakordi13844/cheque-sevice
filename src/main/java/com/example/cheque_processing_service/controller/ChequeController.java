@@ -1,3 +1,4 @@
+// src/main/java/com/example/cheque_processing_service/controller/ChequeController.java
 package com.example.cheque_processing_service.controller;
 
 import com.example.cheque_processing_service.dto.ChequeRequest;
@@ -24,11 +25,12 @@ public class ChequeController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
+    /**
+     * ارائهٔ چک فقط به شناسهٔ چک نیاز دارد؛ body لازم نیست.
+     */
     @PostMapping("/{id}/present")
-    public ResponseEntity<PresentResponse> presentCheque(
-            @PathVariable("id") Long chequeId,
-            @RequestBody PresentRequest request) {
-        PresentResponse response = chequeService.presentCheque(chequeId, request);
+    public ResponseEntity<PresentResponse> presentCheque(@PathVariable Long id) {
+        PresentResponse response = chequeService.presentCheque(id);
         return ResponseEntity.ok(response);
     }
 }
