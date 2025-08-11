@@ -113,7 +113,6 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
-					<!-- کلاس اصلی سرویس اصلی را مشخص می‌کنیم -->
 					<mainClass>com.example.cheque_processing_service.ChequeProcessingServiceApplication</mainClass>
 				</configuration>
 			</plugin>
